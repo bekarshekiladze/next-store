@@ -1,10 +1,10 @@
-import { Container } from "@/shared/components/container";
 import React from "react";
 import { NavSearch } from "./nav-search";
-import { CartButton } from "@/features/cart-navigation";
-import { DarkMode } from "@/features/theme-switcher";
 import { LinksDropdown } from "./links-dropdown";
 import { Logo } from "./logo";
+import { Container } from "@/shared/components/container";
+import { CartButton } from "@/features/cart-navigation";
+import { DarkMode } from "@/features/theme-switcher";
 
 export const Navbar = () => {
   return (

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "@/app/styles/globals.css";
 import { Navbar } from "@/widgets/navbar";
 import { Container } from "@/shared/components/container";
+import { Providers } from "@/app/providers/providers";
+import "@/app/styles/globals.css";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
@@ -18,8 +20,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <Navbar />
-        <Container className="py-20">{children}</Container>
+        <Providers>
+          <Navbar />
+          <Container className="py-20">{children}</Container>
+        </Providers>
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
-import { Button } from "@/shared/components/button";
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import { Button } from "@/shared/components/button";
 
 export const CartButton = () => {
   const numItemsInCart = 9;

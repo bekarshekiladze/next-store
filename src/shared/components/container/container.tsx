@@ -1,5 +1,5 @@
-import { cn } from "@/shared/utils";
 import React, { ReactNode } from "react";
+import { cn } from "@/shared/utils";
 
 type ContainerProps = {
   children: ReactNode;

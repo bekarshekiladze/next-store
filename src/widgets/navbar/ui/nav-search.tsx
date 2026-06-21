@@ -1,5 +1,5 @@
-import { Input } from "@/shared/ui/input";
 import React from "react";
+import { Input } from "@/shared/ui/input";
 
 export const NavSearch = () => {
   return (
