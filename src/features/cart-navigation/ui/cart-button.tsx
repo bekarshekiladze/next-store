@@ -10,7 +10,7 @@ export const CartButton = () => {
       asChild
       variant="outline"
       size="icon"
-      className="relative flex justify-center items-center"
+      className="relative flex justify-center items-center p-1"
     >
       <Link href="/cart">
         <ShoppingCart />

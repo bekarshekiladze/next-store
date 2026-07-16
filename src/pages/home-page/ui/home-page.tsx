@@ -1,11 +1,13 @@
-import React from "react";
-import { Button } from "@/shared/components/button";
+import React, { Suspense } from "react";
+import { Hero } from "./hero";
+import { FeaturedProducts } from "./featured-products";
+import { ProductsGridSkeleton } from "@/widgets/products";
 
 export const HomePage = () => {
   return (
-    <div>
-      <h2 className="text-3xl">HomePage</h2>
-      <Button variant="outline" size="lg" className="capitalize">button</Button>
-    </div>
+    <>
+      <Hero />
+      <FeaturedProducts />
+    </>
   );
 };
