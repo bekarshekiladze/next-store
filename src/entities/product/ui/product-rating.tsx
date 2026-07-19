@@ -11,7 +11,7 @@ export const ProductRating = ({ productId }: { productId: string }) => {
   return (
     <span className="flex items-center gap-1 mt-1 mb-4 text-md">
       <StarIcon className="w-3 h-3" />
-      {rating} {count}
+      {rating} {countValue}
     </span>
   );
 };
