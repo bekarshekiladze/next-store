@@ -3,7 +3,6 @@ import { LayoutOptions, ProductsContainer } from "@/widgets/products";
 
 type ProductsProps = {
   searchParams: { layout?: LayoutOptions; search?: string };
-  search: string;
 };
 
 export const Products = ({ searchParams }: ProductsProps) => {
