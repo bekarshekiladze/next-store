@@ -8,6 +8,7 @@ import {
   SignUp,
   SignUpButton,
 } from "@clerk/nextjs";
+import { links } from "../config/links";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,20 +19,6 @@ import {
 import { Button } from "@/shared/components/button";
 import { UserIcon } from "@/entities/user/ui/user-icon";
 import { SignOutLink } from "@/features/sign-out/sign-out-link";
-
-type NavLink = {
-  href: string;
-  label: string;
-};
-
-export const links: NavLink[] = [
-  { href: "/", label: "home" },
-  { href: "/about", label: "about" },
-  { href: "/products", label: "products" },
-  { href: "/favorites", label: "favorites" },
-  { href: "/cart", label: "cart" },
-  { href: "/orders", label: "orders" },
-];
 
 export const LinksDropdown = () => {
   return (
