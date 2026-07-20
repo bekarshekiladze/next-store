@@ -13,7 +13,9 @@ export const UserIcon = async () => {
       <Image
         src={profileImage}
         alt={"profile image"}
-        className="rounded-full w-6 h-6 object-cover"
+        width={24}
+        height={24}
+        className="rounded-full object-cover"
       />
     );
   }

@@ -1,9 +1,4 @@
-import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@radix-ui/react-dropdown-menu";
-import { LucideAlignLeft, UserIcon } from "lucide-react";
+import { LucideAlignLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";
 import {
@@ -13,8 +8,16 @@ import {
   SignUp,
   SignUpButton,
 } from "@clerk/nextjs";
-import { DropdownMenu, DropdownMenuContent } from "@/shared/ui/dropdown-menu";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/shared/ui/dropdown-menu";
 import { Button } from "@/shared/components/button";
+import { UserIcon } from "@/entities/user/ui/user-icon";
+import { SignOutLink } from "@/features/sign-out/sign-out-link";
 
 type NavLink = {
   href: string;
@@ -55,6 +58,12 @@ export const LinksDropdown = () => {
               </Button>
             </DropdownMenuItem>
           ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem className="flex justify-center">
+            <Button>
+              <SignOutLink />
+            </Button>
+          </DropdownMenuItem>
         </SignedIn>
         <SignedOut>
           <DropdownMenuItem>
