@@ -1,12 +1,20 @@
-import { Button } from "@/shared/components/button";
-import { DropdownMenu, DropdownMenuContent } from "@/shared/ui/dropdown-menu";
 import {
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@radix-ui/react-dropdown-menu";
-import { LucideAlignLeft } from "lucide-react";
+import { LucideAlignLeft, UserIcon } from "lucide-react";
 import Link from "next/link";
 import React from "react";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUp,
+  SignUpButton,
+} from "@clerk/nextjs";
+import { DropdownMenu, DropdownMenuContent } from "@/shared/ui/dropdown-menu";
+import { Button } from "@/shared/components/button";
 
 type NavLink = {
   href: string;
@@ -28,6 +36,7 @@ export const LinksDropdown = () => {
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex gap-4 p-1 max-w-[100px]">
           <LucideAlignLeft className="w-6 h-6" />
+          <UserIcon />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -36,15 +45,34 @@ export const LinksDropdown = () => {
         sideOffset={10}
         collisionPadding={16}
       >
-        {links.map((link) => (
-          <DropdownMenuItem key={link.href}>
-            <Button asChild variant="link">
-              <Link href={link.href} className="w-full capitalize">
-                {link.label}
-              </Link>
-            </Button>
+        <SignedIn>
+          {links.map((link) => (
+            <DropdownMenuItem key={link.href}>
+              <Button asChild variant="link">
+                <Link href={link.href} className="w-full capitalize">
+                  {link.label}
+                </Link>
+              </Button>
+            </DropdownMenuItem>
+          ))}
+        </SignedIn>
+        <SignedOut>
+          <DropdownMenuItem>
+            <SignInButton mode="modal">
+              <Button variant={"ghost"} className="w-full text-left">
+                Login
+              </Button>
+            </SignInButton>
           </DropdownMenuItem>
-        ))}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem>
+            <SignUpButton mode="modal">
+              <Button variant={"ghost"} className="w-full text-left">
+                Register
+              </Button>
+            </SignUpButton>
+          </DropdownMenuItem>
+        </SignedOut>
       </DropdownMenuContent>
     </DropdownMenu>
   );
