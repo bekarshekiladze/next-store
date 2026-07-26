@@ -1,14 +1,9 @@
 import { LucideAlignLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import {
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  SignUp,
-  SignUpButton,
-} from "@clerk/nextjs";
-import { links } from "../config/links";
+import { SignedIn, SignedOut, SignInButton, SignUpButton } from "@clerk/nextjs";
+import { auth } from "@clerk/nextjs/server";
+import { publicLinks, protectedLinks } from "../config/links";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +16,8 @@ import { UserIcon } from "@/entities/user/ui/user-icon";
 import { SignOutLink } from "@/features/sign-out/sign-out-link";
 
 export const LinksDropdown = () => {
+  const { userId } = auth();
+  const isAdmin = userId === process.env.ADMIN_USER_ID;
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -35,17 +32,34 @@ export const LinksDropdown = () => {
         sideOffset={10}
         collisionPadding={16}
       >
+        {/* public links */}
+        {publicLinks.map((link) => (
+          <DropdownMenuItem key={link.href}>
+            <Button asChild variant="link">
+              <Link href={link.href} className="w-full capitalize">
+                {link.label}
+              </Link>
+            </Button>
+          </DropdownMenuItem>
+        ))}
         <SignedIn>
-          {links.map((link) => (
-            <DropdownMenuItem key={link.href}>
-              <Button asChild variant="link">
-                <Link href={link.href} className="w-full capitalize">
-                  {link.label}
-                </Link>
-              </Button>
-            </DropdownMenuItem>
-          ))}
+          {/* protected */}
+          {protectedLinks.map((link) => {
+            if (!isAdmin && link.label === "dashboard") {
+              return null;
+            }
+            return (
+              <DropdownMenuItem key={link.href}>
+                <Button asChild variant="link">
+                  <Link href={link.href} className="w-full capitalize">
+                    {link.label}
+                  </Link>
+                </Button>
+              </DropdownMenuItem>
+            );
+          })}
           <DropdownMenuSeparator />
+          {/* signout button */}
           <DropdownMenuItem className="flex justify-center">
             <Button>
               <SignOutLink />
@@ -53,6 +67,7 @@ export const LinksDropdown = () => {
           </DropdownMenuItem>
         </SignedIn>
         <SignedOut>
+          <DropdownMenuSeparator />
           <DropdownMenuItem>
             <SignInButton mode="modal">
               <Button variant={"ghost"} className="w-full text-left">
@@ -60,7 +75,6 @@ export const LinksDropdown = () => {
               </Button>
             </SignInButton>
           </DropdownMenuItem>
-          <DropdownMenuSeparator />
           <DropdownMenuItem>
             <SignUpButton mode="modal">
               <Button variant={"ghost"} className="w-full text-left">

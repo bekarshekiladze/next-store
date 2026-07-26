@@ -6,7 +6,6 @@ export const UserIcon = async () => {
   const user = await currentUser();
 
   const profileImage = user?.imageUrl;
-  console.log(user);
 
   if (profileImage) {
     return (

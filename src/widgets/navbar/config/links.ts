@@ -3,13 +3,17 @@ type NavLink = {
   label: string;
 };
 
-export const links: NavLink[] = [
+export const publicLinks: NavLink[] = [
   { href: "/", label: "home" },
   { href: "/about", label: "about" },
   { href: "/products", label: "products" },
+];
+
+export const protectedLinks: NavLink[] = [
   { href: "/favorites", label: "favorites" },
   { href: "/cart", label: "cart" },
   { href: "/orders", label: "orders" },
+  { href: "/admin/sales", label: "dashboard" },
 ];
 
 export const adminLinks: NavLink[] = [

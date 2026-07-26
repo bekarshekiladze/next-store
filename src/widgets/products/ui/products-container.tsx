@@ -18,7 +18,6 @@ export const ProductsContainer = async ({
   const products = await fetchAllProducts({ search });
   const totalProducts = products.length;
   const searchTerm = search ? `&search=${search}` : "";
-  console.log(searchTerm);
 
   return (
     <>

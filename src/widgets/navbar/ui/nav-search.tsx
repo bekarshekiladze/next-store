@@ -17,7 +17,6 @@ export const NavSearch = () => {
     } else {
       params.delete("search");
     }
-    console.log(params);
     replace(`/products?${params}`);
   }, 50);
 
