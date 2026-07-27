@@ -1,36 +1,55 @@
-import React from "react";
-import { Label } from "@/shared/ui/label";
+import * as React from "react";
+import { ComponentProps, forwardRef, ReactNode } from "react";
+import { Field, IFieldProps } from "@/shared/components/field";
 import { Input as ShadInput } from "@/shared/ui/input";
 
-type InputProps = {
-  name: string;
-  type: string;
-  label?: string;
-  defaultValue?: string;
-  placeholder?: string;
+type IProps = ComponentProps<"input"> & {
+  fieldProps?: IFieldProps;
+  error?: string;
+  isShowErrorsMsg?: boolean;
+  isLowerCase?: boolean;
+  leftIcon?: ReactNode;
+  inputClassName?: string;
 };
 
-export const Input = ({
-  name,
-  type,
-  label,
-  defaultValue,
-  placeholder,
-}: InputProps) => {
-  return (
-    <div className="mb-2">
-      {label && (
-        <Label htmlFor="name" className="capitalize">
-          {label}
-        </Label>
-      )}
+export const Input = forwardRef<HTMLInputElement, IProps>(
+  (
+    {
+      fieldProps,
+      error,
+      onChange,
+      isShowErrorsMsg = true,
+      isLowerCase,
+      className,
+      inputClassName,
+      required,
+      ...props
+    },
+    ref,
+  ) => (
+    <Field
+      {...fieldProps}
+      error={isShowErrorsMsg ? error : ""}
+      description={error ? undefined : fieldProps?.description}
+      required={fieldProps?.required ?? required}
+      className={className}
+    >
       <ShadInput
-        id={name}
-        name={name}
-        type={type}
-        defaultValue={defaultValue}
-        placeholder={placeholder}
+        ref={ref}
+        required={fieldProps?.required ?? required}
+        onChange={(e) => {
+          e.target.value = e.target.value
+            .replace(/^\s+/, "")
+            .replace(/\s{2,}/g, " ");
+          if (isLowerCase) {
+            e.target.value = e.target.value.toLowerCase();
+          }
+          onChange?.(e);
+        }}
+        isError={!!error}
+        className={inputClassName}
+        {...props}
       />
-    </div>
-  );
-};
+    </Field>
+  ),
+);
