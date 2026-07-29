@@ -53,3 +53,5 @@ export const Input = forwardRef<HTMLInputElement, IProps>(
     </Field>
   ),
 );
+
+Input.displayName = "Input";

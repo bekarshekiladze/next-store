@@ -1,7 +1,9 @@
 import * as React from "react";
+import { ReactNode } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 
+import { LoadingCircleIcon } from "./icons";
 import { cn } from "@/shared/utils";
 
 const buttonVariants = cva(
@@ -39,17 +41,54 @@ export interface ButtonProps
     React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean;
+  loading?: boolean;
+  leftIcon?: ReactNode;
+  rightIcon?: ReactNode;
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      children,
+      loading = false,
+      leftIcon,
+      rightIcon,
+      disabled = false,
+      ...props
+    },
+    ref,
+  ) => {
     const Comp = asChild ? Slot : "button";
+
+    const iconClasses = cn(
+      "flex justify-center items-center aspect-square pointer-events-none shrink-0",
+      (size === "default" || !size) && "w-3.5 h-3.5",
+      (variant === "default" || !variant) && "text-primary-foreground",
+    );
+
+    const IconWrapper = ({ children }: { children: ReactNode }) => (
+      <span className={iconClasses}>{children}</span>
+    );
+
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
         ref={ref}
+        disabled={loading || disabled}
         {...props}
-      />
+      >
+        {loading && (
+          <IconWrapper>
+            <LoadingCircleIcon />
+          </IconWrapper>
+        )}
+        {!loading && leftIcon && <IconWrapper>{leftIcon}</IconWrapper>}
+        {rightIcon && <IconWrapper>{rightIcon}</IconWrapper>}
+      </Comp>
     );
   },
 );
