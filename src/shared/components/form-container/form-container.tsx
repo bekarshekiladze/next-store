@@ -1,3 +1,5 @@
+"use client";
+
 import React, { ReactNode, useEffect } from "react";
 import { useFormState } from "react-dom";
 import { useToast } from "@/shared/ui/use-toast";
@@ -24,7 +26,7 @@ export const FormContainer = ({ action, children }: FormContainerProps) => {
     if (state.message) {
       toast({ description: state.message });
     }
-  }, []);
+  }, [state.message, toast]);
 
   console.log({ state, formAction });
 

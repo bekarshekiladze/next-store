@@ -1,3 +1,5 @@
+"use client";
+
 import * as React from "react";
 import { ComponentProps, forwardRef, ReactNode } from "react";
 import { Field, IFieldProps } from "@/shared/components/field";

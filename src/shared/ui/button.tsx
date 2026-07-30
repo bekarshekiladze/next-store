@@ -74,6 +74,19 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       <span className={iconClasses}>{children}</span>
     );
 
+    if (asChild) {
+      return (
+        <Comp
+          className={cn(buttonVariants({ variant, size, className }))}
+          ref={ref}
+          disabled={loading || disabled}
+          {...props}
+        >
+          {children}
+        </Comp>
+      );
+    }
+
     return (
       <Comp
         className={cn(buttonVariants({ variant, size, className }))}
@@ -87,6 +100,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           </IconWrapper>
         )}
         {!loading && leftIcon && <IconWrapper>{leftIcon}</IconWrapper>}
+        {children}
         {rightIcon && <IconWrapper>{rightIcon}</IconWrapper>}
       </Comp>
     );
