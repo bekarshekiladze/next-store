@@ -2427,8 +2427,7 @@ export const createProductAction = async (
 
 schemas.ts
 
-```ts
-import { z, ZodSchema } from 'zod';
+```ts 
 
 export const productSchema = z.object({
   name: z

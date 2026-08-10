@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { ComponentProps, forwardRef, useMemo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/shared/utils/index";
@@ -78,21 +78,32 @@ const fieldVariants = cva(
   },
 );
 
-function Field({
-  className,
-  orientation = "vertical",
-  ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
-  return (
-    <div
-      role="group"
-      data-slot="field"
-      data-orientation={orientation}
-      className={cn(fieldVariants({ orientation }), className)}
-      {...props}
-    />
-  );
-}
+const Field = forwardRef<
+  HTMLDivElement,
+  ComponentProps<"div"> & VariantProps<typeof fieldVariants>
+>(
+  (
+    {
+      className,
+      orientation = "vertical",
+      ...props
+    }: ComponentProps<"div"> & VariantProps<typeof fieldVariants>,
+    ref,
+  ) => {
+    return (
+      <div
+        ref={ref}
+        role="group"
+        data-slot="field"
+        data-orientation={orientation}
+        className={cn(fieldVariants({ orientation }), className)}
+        {...props}
+      />
+    );
+  },
+);
+
+Field.displayName = "Field";
 
 function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   return (

@@ -10,6 +10,7 @@ import {
   FieldDescription,
   FieldLabel,
 } from "@/shared/ui/field";
+import { cn } from "@/shared/utils";
 
 export type ICheckboxProps = ComponentPropsWithoutRef<typeof ShadCheckbox> & {
   fieldProps?: IFieldProps;
@@ -38,32 +39,39 @@ export const Checkbox = ({
   const {
     className: fieldClassName,
     label,
+    labelClassName,
     description,
     ...restFieldProps
   } = fieldProps ?? {};
 
-  return (
-    <Tooltip {...tooltip}>
-      <Field
-        className={fieldClassName}
-        orientation="horizontal"
-        {...restFieldProps}
-      >
-        {checkbox}
-        {(label || description) && (
-          <FieldContent>
-            {label && (
-              <FieldLabel className="font-medium text-sm leading-none">
-                {label}
-              </FieldLabel>
-            )}
-            {description && <FieldDescription>{description}</FieldDescription>}
-            {error && (
-              <FieldDescription error={!!error}>{description}</FieldDescription>
-            )}
-          </FieldContent>
-        )}
-      </Field>
-    </Tooltip>
+  const field = (
+    <Field
+      className={fieldClassName}
+      orientation="horizontal"
+      {...restFieldProps}
+    >
+      {checkbox}
+      {(label || description) && (
+        <FieldContent>
+          {label && (
+            <FieldLabel
+              className={cn("font-medium text-sm leading-none", labelClassName)}
+            >
+              {label}
+            </FieldLabel>
+          )}
+          {description && <FieldDescription>{description}</FieldDescription>}
+          {error && (
+            <FieldDescription error={!!error}>{description}</FieldDescription>
+          )}
+        </FieldContent>
+      )}
+    </Field>
   );
+
+  if (!tooltip?.content) {
+    return field;
+  }
+
+  return <Tooltip {...tooltip}>{field}</Tooltip>;
 };

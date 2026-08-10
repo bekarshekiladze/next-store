@@ -1,8 +1,9 @@
-import React, { ComponentProps, ReactNode } from "react";
+import React, { ComponentProps, forwardRef, ReactNode } from "react";
 
 import {
   Field as ShadField,
   FieldDescription,
+  FieldError,
   FieldLabel,
 } from "@/shared/ui/field";
 import { cn } from "@/shared/utils";
@@ -18,44 +19,55 @@ export interface IFieldProps {
   labelClassName?: string;
 }
 
-export const Field = ({
-  label,
-  required,
-  labelClassName,
-  children,
-  error,
-  description,
-  className,
-  orientation,
-}: IFieldProps) => (
-  <ShadField className={cn("min-w-0", className)} orientation={orientation}>
-    {label && (
-      <FieldLabel
+export const Field = forwardRef<HTMLDivElement, IFieldProps>(
+  (
+    {
+      label,
+      required,
+      labelClassName,
+      children,
+      error,
+      description,
+      className,
+      orientation,
+    }: IFieldProps,
+    ref,
+  ) => (
+    <ShadField
+      ref={ref}
+      className={cn("min-w-0", className)}
+      orientation={orientation}
+    >
+      {label && (
+        <FieldLabel
+          className={cn(
+            orientation === "horizontal" && "shrink-0 w-1/4",
+            labelClassName,
+          )}
+        >
+          {label}
+          {required && (
+            <span className="text-destructive" aria-hidden="true">
+              {" "}
+              *
+            </span>
+          )}
+        </FieldLabel>
+      )}
+      <div
         className={cn(
-          orientation === "horizontal" && "shrink-0 w-1/4",
-          labelClassName,
+          "flex flex-1 gap-3 w-full min-w-0",
+          orientation === "horizontal" ? "flex-row items-center" : "flex-col",
         )}
       >
-        {label}
-        {required && (
-          <span className="text-destructive" aria-hidden="true">
-            {" "}
-            *
-          </span>
-        )}
-      </FieldLabel>
-    )}
-    <div
-      className={cn(
-        "flex flex-1 gap-3 w-full min-w-0",
-        orientation === "horizontal" ? "flex-row items-center" : "flex-col",
+        {children}
+      </div>
+      {description && !error && (
+        <FieldDescription>{description}</FieldDescription>
       )}
-    >
-      {children}
-    </div>
-    {description && !error && (
-      <FieldDescription>{description}</FieldDescription>
-    )}
-    {error && <FieldDescription error={!!error}>{error}</FieldDescription>}
-  </ShadField>
+      {error && <FieldError>{error}</FieldError>}
+    </ShadField>
+  ),
 );
+
+Field.displayName = "Field";

@@ -7,7 +7,6 @@ import { Button } from "@/shared/components/button";
 
 export const AdminSidebar = () => {
   const pathname = usePathname();
-  console.log(pathname);
   return (
     <aside>
       {adminLinks.map((link) => {

@@ -25,6 +25,7 @@ export const Input = forwardRef<HTMLInputElement, IProps>(
       className,
       inputClassName,
       required,
+      type,
       ...props
     },
     ref,
@@ -37,14 +38,17 @@ export const Input = forwardRef<HTMLInputElement, IProps>(
       className={className}
     >
       <ShadInput
+        type={type}
         ref={ref}
         required={fieldProps?.required ?? required}
         onChange={(e) => {
-          e.target.value = e.target.value
-            .replace(/^\s+/, "")
-            .replace(/\s{2,}/g, " ");
-          if (isLowerCase) {
-            e.target.value = e.target.value.toLowerCase();
+          if (type !== "file") {
+            e.target.value = e.target.value
+              .replace(/^\s+/, "")
+              .replace(/\s{2,}/g, " ");
+            if (isLowerCase) {
+              e.target.value = e.target.value.toLowerCase();
+            }
           }
           onChange?.(e);
         }}

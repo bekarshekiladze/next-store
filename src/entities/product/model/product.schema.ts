@@ -1,0 +1,35 @@
+import z from "zod";
+
+const MIN_NAME_CHARACTERS = 4;
+const MAX_NAME_CHARACTERS = 50;
+
+const MIN_PRICE = 5;
+
+const MIN_WORDS = 10;
+const MAX_WORDS = 1000;
+
+export const productSchema = z.object({
+  name: z
+    .string()
+    .min(MIN_NAME_CHARACTERS, {
+      message: `name must be at least ${MIN_NAME_CHARACTERS} characters`,
+    })
+    .max(MAX_NAME_CHARACTERS, {
+      message: `name must be less than ${MAX_NAME_CHARACTERS} characters`,
+    }),
+  company: z.string(),
+  price: z.coerce
+    .number()
+    .int()
+    .min(MIN_PRICE, { message: `price mustbe minimum ${MIN_PRICE}` }),
+  description: z.string().refine(
+    (description) => {
+      const wordCount = description.split(" ").length;
+      return wordCount >= MIN_WORDS && wordCount <= MAX_WORDS;
+    },
+    {
+      message: `description must be between ${MIN_WORDS} and ${MAX_WORDS} words`,
+    },
+  ),
+  featured: z.coerce.boolean(),
+});

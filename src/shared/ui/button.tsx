@@ -7,7 +7,7 @@ import { LoadingCircleIcon } from "./icons";
 import { cn } from "@/shared/utils";
 
 const buttonVariants = cva(
-  "inline-flex justify-center items-center disabled:opacity-50 rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring font-medium text-sm whitespace-nowrap transition-colors disabled:pointer-events-none",
+  "inline-flex justify-center items-center gap-1.5 disabled:opacity-50 rounded-md focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring font-medium text-sm whitespace-nowrap transition-colors disabled:pointer-events-none",
   {
     variants: {
       variant: {

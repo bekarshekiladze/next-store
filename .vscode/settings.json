@@ -1,5 +1,6 @@
 {
   "js/ts.preferences.autoImportFileExcludePatterns": [],
   "js/ts.suggest.autoImports": true,
-  "js/ts.preferences.includePackageJsonAutoImports": "on"
+  "js/ts.preferences.includePackageJsonAutoImports": "on",
+  "js/ts.tsdk.path": "node_modules\\typescript\\lib"
 }
