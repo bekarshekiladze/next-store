@@ -7,7 +7,7 @@ import product1 from "@/shared/assets/images/product-1.jpg";
 import product2 from "@/shared/assets/images/product-2.jpg";
 import product3 from "@/shared/assets/images/product-3.jpg";
 import product4 from "@/shared/assets/images/product-4.jpg";
-import { productSchema } from "@/entities/product";
+import { imageSchema, productSchema } from "@/entities/product";
 import { ActionFunction } from "@/shared/components/form-container";
 
 export const createProductAction: ActionFunction = async (
@@ -22,7 +22,11 @@ export const createProductAction: ActionFunction = async (
 
     const rawData = Object.fromEntries(formData);
 
+    const file = formData.get("image") as File;
+    console.log({ rawData, file });
+
     const validated = validateWithZodSchema(productSchema, rawData);
+    const validateFile = validateWithZodSchema(imageSchema, file);
 
     if (!validated.success) {
       return {
@@ -32,13 +36,13 @@ export const createProductAction: ActionFunction = async (
       };
     }
 
-    // await db.product.create({
-    //   data: {
-    //     ...validated.data,
-    //     image: product3.src,
-    //     clerkId: user.id,
-    //   },
-    // });
+    await db.product.create({
+      data: {
+        ...validated.data,
+        image: product3.src,
+        clerkId: user.id,
+      },
+    });
 
     return { message: "product created" };
   } catch (error) {

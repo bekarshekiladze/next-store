@@ -22,6 +22,7 @@ export const productSchema = z.object({
     .number()
     .int()
     .min(MIN_PRICE, { message: `price mustbe minimum ${MIN_PRICE}` }),
+
   description: z.string().refine(
     (description) => {
       const wordCount = description.split(" ").length;
@@ -33,3 +34,22 @@ export const productSchema = z.object({
   ),
   featured: z.coerce.boolean(),
 });
+
+export const imageSchema = z.object({
+  image: validateImageFile(),
+});
+
+function validateImageFile() {
+  const maxUploadSize = 1024 * 1024;
+  const acceptedFileTypes = ["image/"];
+  return z
+    .instanceof(File)
+    .refine((file) => {
+      return !file || file.size <= maxUploadSize;
+    }, "File size must be less than ")
+    .refine((file) => {
+      return (
+        !file || acceptedFileTypes.some((type) => file.type.startsWith(type))
+      );
+    }, "File must be an image");
+}
