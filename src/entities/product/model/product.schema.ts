@@ -46,7 +46,7 @@ function validateImageFile() {
     .instanceof(File)
     .refine((file) => {
       return !file || file.size <= maxUploadSize;
-    }, "File size must be less than ")
+    }, `File size must be equal or less than ${maxUploadSize} bytes.`)
     .refine((file) => {
       return (
         !file || acceptedFileTypes.some((type) => file.type.startsWith(type))

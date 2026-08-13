@@ -9,6 +9,7 @@ import product3 from "@/shared/assets/images/product-3.jpg";
 import product4 from "@/shared/assets/images/product-4.jpg";
 import { imageSchema, productSchema } from "@/entities/product";
 import { ActionFunction } from "@/shared/components/form-container";
+import { uploadImage } from "@/shared/utils/supabase";
 
 export const createProductAction: ActionFunction = async (
   prevState: any,
@@ -23,23 +24,27 @@ export const createProductAction: ActionFunction = async (
     const rawData = Object.fromEntries(formData);
 
     const file = formData.get("image") as File;
-    console.log({ rawData, file });
 
     const validated = validateWithZodSchema(productSchema, rawData);
-    const validateFile = validateWithZodSchema(imageSchema, file);
+    const validatedFile = validateWithZodSchema(imageSchema, { image: file });
 
-    if (!validated.success) {
+    if (!validated.success || !validatedFile.success) {
       return {
         message: "Please fix the validation errors",
-        fieldErrors: validated.fieldErrors,
-        formErrors: validated.formErrors,
+        fieldErrors: { ...validated.fieldErrors, ...validatedFile.fieldErrors },
+        formErrors: [
+          ...(validated.formErrors ?? []),
+          ...(validatedFile.formErrors ?? []),
+        ],
       };
     }
+
+    const fullPath = await uploadImage(validatedFile.data.image);
 
     await db.product.create({
       data: {
         ...validated.data,
-        image: product3.src,
+        image: fullPath,
         clerkId: user.id,
       },
     });
