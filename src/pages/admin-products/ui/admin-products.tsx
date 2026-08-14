@@ -1,5 +1,5 @@
 import React from "react";
 
-export const Admin = () => {
+export const AdminProducts = () => {
   return <div>Admin</div>;
 };

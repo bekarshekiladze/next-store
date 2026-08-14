@@ -3,10 +3,6 @@
 import { currentUser } from "@clerk/nextjs/server";
 import { db, getErrorMessage, validateWithZodSchema } from "@/shared/utils";
 
-import product1 from "@/shared/assets/images/product-1.jpg";
-import product2 from "@/shared/assets/images/product-2.jpg";
-import product3 from "@/shared/assets/images/product-3.jpg";
-import product4 from "@/shared/assets/images/product-4.jpg";
 import { imageSchema, productSchema } from "@/entities/product";
 import { ActionFunction } from "@/shared/components/form-container";
 import { uploadImage } from "@/shared/utils/supabase";
@@ -31,10 +27,13 @@ export const createProductAction: ActionFunction = async (
     if (!validated.success || !validatedFile.success) {
       return {
         message: "Please fix the validation errors",
-        fieldErrors: { ...validated.fieldErrors, ...validatedFile.fieldErrors },
+        fieldErrors: {
+          ...(!validated.success ? validated.fieldErrors : {}),
+          ...(!validatedFile.success ? validatedFile.fieldErrors : {}),
+        },
         formErrors: [
-          ...(validated.formErrors ?? []),
-          ...(validatedFile.formErrors ?? []),
+          ...(!validated.success ? validated.formErrors : []),
+          ...(!validatedFile.success ? validatedFile.formErrors : []),
         ],
       };
     }
