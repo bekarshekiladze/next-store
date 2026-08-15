@@ -1,19 +1,16 @@
 "use server";
 
-import { currentUser } from "@clerk/nextjs/server";
-import { db, getErrorMessage, validateWithZodSchema } from "@/shared/utils";
-
+import { revalidatePath } from "next/cache";
 import { imageSchema, productSchema } from "@/entities/product";
-import { ActionFunction } from "@/shared/components/form-container";
-import { uploadImage } from "@/shared/utils/supabase";
+import { uploadImage } from "@/shared/utils/server/supabase";
+import { getErrorMessage, validateWithZodSchema } from "@/shared/utils";
+import { db, getAdminUser } from "@/shared/utils/server";
+import { FormAction } from "@/shared/components/form-container/model";
 
-export const createProductAction: ActionFunction = async (
-  prevState: any,
-  formData: FormData,
-) => {
+export const createProductAction: FormAction = async (_prevState, formData) => {
   try {
-    const user = await currentUser();
-    if (!user || user.id !== process.env.ADMIN_USER_ID) {
+    const user = await getAdminUser();
+    if (!user) {
       return { message: "You are not authorized to perform this action" };
     }
 
@@ -47,6 +44,8 @@ export const createProductAction: ActionFunction = async (
         clerkId: user.id,
       },
     });
+
+    revalidatePath("/admin/products");
 
     return { message: "product created" };
   } catch (error) {

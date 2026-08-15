@@ -8,10 +8,16 @@ type SubmitButtonProps = TButtonProps;
 export const SubmitButton = React.forwardRef<
   HTMLButtonElement,
   SubmitButtonProps
->(({ children, className, ...props }: SubmitButtonProps, ref) => {
+>(({ children, className, size, ...props }: SubmitButtonProps, ref) => {
   const { pending } = useFormStatus();
 
-  const buttonText = pending ? "please wait" : children;
+  let buttonText;
+
+  if (size === "icon") {
+    buttonText = pending ? null : children;
+  } else {
+    buttonText = pending ? "please wait" : children;
+  }
 
   return (
     <Button
@@ -20,6 +26,7 @@ export const SubmitButton = React.forwardRef<
       {...props}
       className={className}
       type="submit"
+      size={size}
     >
       {buttonText}
     </Button>

@@ -2,34 +2,41 @@
 
 import React, { createContext, ReactNode, useContext, useEffect } from "react";
 import { useFormState } from "react-dom";
+import { FormActionState, FormAction } from "./model";
 import { useToast } from "@/shared/ui/use-toast";
 
-type FormState = {
-  message: string;
-  fieldErrors?: Record<string, string[] | undefined>;
-  formErrors?: string[];
-};
-
-export type ActionFunction = (
-  prevState: FormState,
-  formData: FormData,
-) => Promise<FormState>;
-
-type FormContainerProps = {
-  action: ActionFunction;
+type FormContainerProps<State extends FormActionState = FormActionState> = {
+  action: FormAction<State>;
+  initialState: Awaited<State>;
   children: ReactNode;
 };
 
-const initialState: FormState = {
-  message: "",
+const FormStateContext = createContext<FormActionState | null>(null);
+
+export const useFormActionState = () => {
+  const state = useContext(FormStateContext);
+
+  if (!state) {
+    throw new Error("useFormActionState must be used inside FormContainer");
+  }
+
+  return state;
 };
 
-const FormStateContext = createContext<FormState>(initialState);
+export const useFormFieldError = (name: string) => {
+  const state = useFormActionState();
+  if (!("fieldErrors" in state)) {
+    return undefined;
+  }
 
-export const useFormFieldError = (name: string) =>
-  useContext(FormStateContext).fieldErrors?.[name]?.[0];
+  return state.fieldErrors?.[name]?.[0];
+};
 
-export const FormContainer = ({ action, children }: FormContainerProps) => {
+export const FormContainer = <State extends FormActionState>({
+  action,
+  initialState,
+  children,
+}: FormContainerProps<State>) => {
   const [state, formAction] = useFormState(action, initialState);
   const { toast } = useToast();
 

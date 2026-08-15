@@ -10,11 +10,15 @@ export const AdminCreateProduct = () => {
   const company = faker.company.name();
   const description = faker.lorem.paragraph({ min: 10, max: 12 });
 
+  const initialState = {
+    message: "",
+  };
+
   return (
     <section>
       <h2 className="mb-8 font-semibold text-2xl capitalize">create product</h2>
       <div className="p-8 border rounded-md">
-        <FormContainer action={createProductAction}>
+        <FormContainer action={createProductAction} initialState={initialState}>
           <ProductFormFields
             name={name}
             company={company}
