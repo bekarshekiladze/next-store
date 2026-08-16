@@ -1,14 +1,19 @@
 import React from "react";
 import { faker } from "@faker-js/faker";
-import { createProductAction } from "@/features/create-product";
+
 import { SubmitButton } from "@/shared/components/submit-button";
 import { FormContainer } from "@/shared/components/form-container";
-import { ProductFormFields } from "@/features/create-product/ui/product-form-fields";
+import {
+  createProductAction,
+  ProductFormFields,
+} from "@/features/create-product";
 
 export const AdminCreateProduct = () => {
   const name = faker.commerce.productName();
   const company = faker.company.name();
   const description = faker.lorem.paragraph({ min: 10, max: 12 });
+  const DEFAULT_PRICE = 100;
+  const DEFAULT_FEATURED = true;
 
   const initialState = {
     message: "",
@@ -23,6 +28,8 @@ export const AdminCreateProduct = () => {
             name={name}
             company={company}
             description={description}
+            price={DEFAULT_PRICE}
+            featured={DEFAULT_FEATURED}
           />
           <SubmitButton className="mt-8">create product</SubmitButton>
         </FormContainer>

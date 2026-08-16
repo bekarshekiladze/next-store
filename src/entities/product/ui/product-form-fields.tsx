@@ -9,13 +9,21 @@ type ProductFormFieldsProps = {
   name: string;
   company: string;
   description: string;
+  price: number;
+  featured: boolean;
+  isImageInput?: boolean;
 };
 
 export const ProductFormFields = ({
   name,
   company,
   description,
+  price,
+  featured,
+  isImageInput = true,
 }: ProductFormFieldsProps) => {
+  const imageError = useFormFieldError("image");
+
   return (
     <>
       <div className="gap-4 grid md:grid-cols-2 my-4">
@@ -47,19 +55,21 @@ export const ProductFormFields = ({
             label: "Price ($)",
             labelClassName: "capitalize",
           }}
-          defaultValue={100}
+          defaultValue={price}
           error={useFormFieldError("price")}
         />
-        <Input
-          type="file"
-          name="image"
-          accept="image/*"
-          fieldProps={{
-            label: "image",
-            labelClassName: "capitalize",
-          }}
-          error={useFormFieldError("image")}
-        />
+        {isImageInput && (
+          <Input
+            type="file"
+            name="image"
+            accept="image/*"
+            fieldProps={{
+              label: "image",
+              labelClassName: "capitalize",
+            }}
+            error={imageError}
+          />
+        )}
       </div>
       <Textarea
         name="description"
@@ -75,6 +85,7 @@ export const ProductFormFields = ({
       />
       <div className="mt-6">
         <Checkbox
+          defaultChecked={featured}
           name="featured"
           fieldProps={{ label: "featured", labelClassName: "capitalize" }}
           error={useFormFieldError("featured")}

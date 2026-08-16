@@ -17,7 +17,7 @@ const Input = React.forwardRef<
     </span>
   );
   return (
-    <div data-slot="input" className="relative w-full h-8">
+    <div data-slot="input" className="relative w-full">
       {leftIcon && <IconWrapper>{leftIcon}</IconWrapper>}
       <input
         type={type}

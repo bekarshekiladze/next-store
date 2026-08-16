@@ -25,7 +25,7 @@ export const productSchema = z.object({
 
   description: z.string().refine(
     (description) => {
-      const wordCount = description.split(" ").length;
+      const wordCount = description.trim().split(" ").length;
       return wordCount >= MIN_WORDS && wordCount <= MAX_WORDS;
     },
     {
