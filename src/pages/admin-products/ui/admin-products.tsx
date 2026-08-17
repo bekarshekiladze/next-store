@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { LucidePenSquare } from "lucide-react";
 import { fetchAdminProducts } from "@/entities/product";
 import { EmptyList } from "@/shared/components/empty-list";
 import {
@@ -13,7 +14,6 @@ import {
 } from "@/shared/ui/table";
 import { formatCurrency } from "@/shared/utils";
 import { DeleteProductButton } from "@/features/delete-product";
-import { LucidePenSquare } from "lucide-react";
 import { Button } from "@/shared/components/button";
 
 export const AdminProducts = async () => {

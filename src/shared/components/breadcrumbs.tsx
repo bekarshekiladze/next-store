@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -7,25 +8,35 @@ import {
   BreadcrumbSeparator,
 } from "../ui/breadcrumb";
 
-export const BreadCrumbs = ({ name }: { name: string }) => {
+export type Crumb = {
+  label: string;
+  href?: string;
+};
+
+export type BreadcrumbsProps = {
+  items: Crumb[];
+};
+
+export const BreadCrumbs = ({ items }: BreadcrumbsProps) => {
   return (
     <Breadcrumb>
       <BreadcrumbList>
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/" className="text-lg capitalize">
-            home
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/products" className="text-lg capitalize">
-            products
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
-        <BreadcrumbItem>
-          <BreadcrumbPage className="text-lg capitalize">{name}</BreadcrumbPage>
-        </BreadcrumbItem>
+        {items.map((item, index) => {
+          const { label, href } = item;
+
+          return (
+            <Fragment key={label}>
+              <BreadcrumbItem>
+                {href ? (
+                  <BreadcrumbLink href={href}>{label}</BreadcrumbLink>
+                ) : (
+                  <BreadcrumbPage>{label}</BreadcrumbPage>
+                )}
+              </BreadcrumbItem>
+              {index < items.length - 1 && <BreadcrumbSeparator />}
+            </Fragment>
+          );
+        })}
       </BreadcrumbList>
     </Breadcrumb>
   );

@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { fetchSingleProduct } from "@/entities/product";
-import { BreadCrumbs } from "@/shared/components/breadcrumbs";
+import { BreadCrumbs, Crumb } from "@/shared/components/breadcrumbs";
 import { FavoriteToggleButton } from "@/features/favorite-toggle";
 import { ProductRating } from "@/entities/product/ui/product-rating";
 import { formatCurrency } from "@/shared/utils";
@@ -16,10 +16,16 @@ export const ProductDetails = async ({ id }: { id: string }) => {
 
   return (
     <section>
-      <BreadCrumbs name={product.name} />
+      <BreadCrumbs
+        items={[
+          { label: "Home", href: "/" },
+          { label: "Products", href: "/products" },
+          { label: name },
+        ]}
+      />
       <div className="gap-y-8 lg:gap-x-16 grid lg:grid-cols-2 mt-6">
         {/* Image FIRST COL */}
-        <div className="relative h-full">
+        <div className="relative h-80 lg:h-full">
           <Image
             src={image}
             alt={name}
