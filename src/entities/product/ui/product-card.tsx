@@ -1,16 +1,16 @@
 import { Product } from "@prisma/client";
-import React from "react";
+import React, { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatCurrency } from "@/shared/utils";
 import { Card, CardContent } from "@/shared/ui/card";
-import { FavoriteToggleButton } from "@/features/favorite-toggle";
 
 type ProductCardProps = {
   product: Product;
+  favoriteSlot?: ReactNode;
 };
 
-export const ProductCard = ({ product }: ProductCardProps) => {
+export const ProductCard = ({ product, favoriteSlot }: ProductCardProps) => {
   const { name, price, image, id: productId } = product;
   const dollarsAmount = formatCurrency(price);
   return (
@@ -35,9 +35,9 @@ export const ProductCard = ({ product }: ProductCardProps) => {
           </CardContent>
         </Card>
       </Link>
-      <div className="top-7 right-7 z-5 absolute">
-        <FavoriteToggleButton productId={productId} />
-      </div>
+      {favoriteSlot && (
+        <div className="top-7 right-7 z-5 absolute">{favoriteSlot}</div>
+      )}
     </article>
   );
 };

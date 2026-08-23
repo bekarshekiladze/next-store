@@ -1,11 +1,27 @@
 import { Heart } from "lucide-react";
 import React from "react";
-import { Button } from "@/shared/components/button";
+import { auth } from "@clerk/nextjs/server";
+import { fetchFavoriteId } from "../api/fetchFavoriteId";
+import { FavoriteSigninButton } from "./favorite-signin-button";
+import { FavoriteToggleForm } from "./favorite-toggle-form";
 
-export const FavoriteToggleButton = ({ productId }: { productId: string }) => {
+export const FavoriteToggleButton = async ({
+  productId,
+}: {
+  productId: string;
+}) => {
+  const { userId } = auth();
+
+  if (!userId) {
+    return <FavoriteSigninButton />;
+  }
+
+  const favoriteId = await fetchFavoriteId(productId);
+
   return (
-    <Button size="icon" variant="outline">
-      <Heart />
-    </Button>
+    <FavoriteToggleForm
+      favoriteId={favoriteId}
+      productId={productId}
+    ></FavoriteToggleForm>
   );
 };
