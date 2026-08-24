@@ -13,5 +13,8 @@
   "aliases": {
     "components": "@/shared",
     "utils": "@/shared/utils"
+  },
+  "registries": {
+    "@reui": "https://reui.io/r/{style}/{name}.json"
   }
 }
