@@ -8,7 +8,7 @@ import { cn } from "@/shared/utils";
 
 type FormContainerProps<State extends FormActionState = FormActionState> = {
   action: FormAction<State>;
-  initialState: Awaited<State>;
+  initialState?: Awaited<State>;
   children: ReactNode;
   className?: string;
 };
@@ -36,7 +36,7 @@ export const useFormFieldError = (name: string) => {
 
 export const FormContainer = <State extends FormActionState>({
   action,
-  initialState,
+  initialState = { message: "" } as Awaited<State>,
   children,
   className,
 }: FormContainerProps<State>) => {

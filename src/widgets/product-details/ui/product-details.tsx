@@ -6,6 +6,7 @@ import { FavoriteToggleButton } from "@/features/favorite-toggle";
 import { ProductRating } from "@/entities/product/ui/product-rating";
 import { formatCurrency } from "@/shared/utils";
 import { ShareProductButto } from "@/features/share-product/ui";
+import { SubmitReview } from "@/features/create-review";
 
 export const ProductDetails = async ({ id }: { id: string }) => {
   const product = await fetchSingleProduct(id);
@@ -53,6 +54,7 @@ export const ProductDetails = async ({ id }: { id: string }) => {
           <p className="mt-6 text-muted-foreground leading-8">{description}</p>
         </div>
       </div>
+      <SubmitReview productId={id} />
     </section>
   );
 };
