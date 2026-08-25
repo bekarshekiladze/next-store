@@ -23,7 +23,6 @@ export const SubmitReview = ({ productId }: { productId: string }) => {
       >
         leave review
       </Button>
-
       {isReviewFormVisible && (
         <Card className="mt-8 p-8">
           <FormContainer action={createReviewAction}>
@@ -33,8 +32,12 @@ export const SubmitReview = ({ productId }: { productId: string }) => {
               name="authorName"
               value={user?.firstName ?? "user"}
             />
-            <input type="hidden" name="authorImageUrl" value={user?.imageUrl} />
-            <RatingInput name="rating" />
+            <input
+              type="hidden"
+              name="authorImageUrl"
+              value={user?.imageUrl ?? ""}
+            />
+            <RatingInput name="rating" labelText="rating" />
             <Textarea
               name="comment"
               fieldProps={{ label: "feedback" }}

@@ -16,12 +16,12 @@ export const toggleFavoriteAction = async ({
   favoriteId,
   pathname,
 }: ToggleFavoriteActionProps): Promise<FormActionState> => {
-  const user = await getAuthUser();
-  if (!user) {
-    return { message: "need auth first" };
-  }
-
   try {
+    const user = await getAuthUser();
+    if (!user) {
+      return { message: "need auth first" };
+    }
+
     if (favoriteId) {
       await db.favorite.delete({
         where: {

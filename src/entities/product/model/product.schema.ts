@@ -21,7 +21,7 @@ export const productSchema = z.object({
   price: z.coerce
     .number()
     .int()
-    .min(MIN_PRICE, { message: `price mustbe minimum ${MIN_PRICE}` }),
+    .min(MIN_PRICE, { message: `price must be minimum ${MIN_PRICE}` }),
 
   description: z.string().refine(
     (description) => {
