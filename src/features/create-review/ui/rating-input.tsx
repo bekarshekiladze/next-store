@@ -15,6 +15,7 @@ export const RatingInput = ({ name, labelText }: RangeInputProps) => {
   return (
     <div className="mb-2 max-w-xs">
       <Select
+        name={name}
         options={numbers.map((item) => ({ label: item, value: item }))}
         defaultValue={numbers[0]}
         fieldProps={{ label: labelText, labelClassName: "capitalize" }}

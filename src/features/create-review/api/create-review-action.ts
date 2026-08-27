@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { reviewSchema } from "@/entities/review/model";
 import { FormAction } from "@/shared/components/form-container/model";
 import { validateWithZodSchema } from "@/shared/utils";
@@ -33,6 +34,8 @@ export const createReviewAction: FormAction = async (_prevState, formData) => {
         authorImageUrl: user.imageUrl,
       },
     });
+
+    revalidatePath(`/products/${validatedFields.data.productId}`);
 
     return { message: "review submitted successfully" };
   } catch (error) {}

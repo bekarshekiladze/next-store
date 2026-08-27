@@ -54,7 +54,6 @@ export const ProductDetails = async ({ id }: { id: string }) => {
           <p className="mt-6 text-muted-foreground leading-8">{description}</p>
         </div>
       </div>
-      <SubmitReview productId={id} />
     </section>
   );
 };

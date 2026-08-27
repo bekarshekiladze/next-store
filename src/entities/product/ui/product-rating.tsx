@@ -1,10 +1,9 @@
 import { StarIcon } from "lucide-react";
 import React from "react";
+import { fetchProductRating } from "@/entities/review";
 
-export const ProductRating = ({ productId }: { productId: string }) => {
-  // temp
-  const rating = 4.2;
-  const count = 25;
+export const ProductRating = async ({ productId }: { productId: string }) => {
+  const { rating, count } = await fetchProductRating(productId);
 
   const countValue = `(${count}) reviews`;
 
