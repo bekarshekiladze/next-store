@@ -1,0 +1,1 @@
+FSD structure placeholder. Application code is located in src/.

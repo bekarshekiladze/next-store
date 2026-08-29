@@ -23,7 +23,7 @@ type ShareProductButtonProps = {
   name: string;
 };
 
-export const ShareProductButto = ({
+export const ShareProductButton = ({
   productId,
   name,
 }: ShareProductButtonProps) => {

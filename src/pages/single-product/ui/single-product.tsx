@@ -10,7 +10,6 @@ export const SingleProduct = ({ params }: SingleProductProps) => {
   return (
     <>
       <ProductDetails id={params.id} />
-      <SubmitReview productId={params.id} />
       <ProductReviews productId={params.id} />
     </>
   );

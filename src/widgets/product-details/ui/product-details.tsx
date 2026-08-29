@@ -5,8 +5,7 @@ import { BreadCrumbs, Crumb } from "@/shared/components/breadcrumbs";
 import { FavoriteToggleButton } from "@/features/favorite-toggle";
 import { ProductRating } from "@/entities/product/ui/product-rating";
 import { formatCurrency } from "@/shared/utils";
-import { ShareProductButto } from "@/features/share-product/ui";
-import { SubmitReview } from "@/features/create-review";
+import { ShareProductButton } from "@/features/share-product/ui";
 
 export const ProductDetails = async ({ id }: { id: string }) => {
   const product = await fetchSingleProduct(id);
@@ -43,7 +42,7 @@ export const ProductDetails = async ({ id }: { id: string }) => {
             <h1 className="font-bold text-3xl capitalize">{name}</h1>
             <div className="flex items-center gap-x-2">
               <FavoriteToggleButton productId={id} />
-              <ShareProductButto name={product.name} productId={product.id} />
+              <ShareProductButton name={product.name} productId={product.id} />
             </div>
           </div>
           <ProductRating productId={id} />

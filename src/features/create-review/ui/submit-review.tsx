@@ -13,12 +13,18 @@ import {
 import { Textarea } from "@/shared/components/textarea";
 import { SubmitButton } from "@/shared/components/submit-button";
 
-export const SubmitReview = ({ productId }: { productId: string }) => {
+export const SubmitReview = ({
+  productId,
+  className,
+}: {
+  productId: string;
+  className?: string;
+}) => {
   const [isReviewFormVisible, setIsReviewFormVisible] = useState(false);
   const { user } = useUser();
 
   return (
-    <div>
+    <div className={className}>
       <Button
         size={"lg"}
         className="capitalize"

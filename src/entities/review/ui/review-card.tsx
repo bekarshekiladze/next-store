@@ -1,10 +1,10 @@
 import { Rating } from "@/shared/components/rating";
-import { Card, CardContent, CardHeader } from "@/shared/ui/card";
 import Image from "next/image";
 import React, { ReactNode } from "react";
 import { Comment } from "./comment";
+import { Card, CardContent, CardHeader } from "@/shared/ui/card";
 
-type ReviewCardProps = {
+export type ReviewCardProps = {
   comment: string;
   rating: number;
   name: string;
