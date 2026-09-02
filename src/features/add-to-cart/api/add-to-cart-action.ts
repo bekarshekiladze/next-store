@@ -1,0 +1,42 @@
+"use server";
+
+import {
+  fetchOrCreateCart,
+  updateCartTotals,
+  updateOrCreateCartItem,
+} from "@/entities/cart";
+import { fetchSingleProduct } from "@/entities/product";
+import { FormAction } from "@/shared/components/form-container/model";
+import { getErrorMessage } from "@/shared/utils";
+import { getAuthUser } from "@/shared/utils/server";
+import { revalidatePath } from "next/cache";
+
+export const addToCartAction: FormAction = async (_prevState, formData) => {
+  try {
+    const user = await getAuthUser();
+    if (!user) {
+      return { message: "need auth first" };
+    }
+
+    const productId = formData.get("productId") as string;
+    if (!productId) {
+      throw new Error("We couldn't get the product id");
+    }
+
+    const amount = Number(formData.get("amount"));
+    console.log(amount);
+
+    const product = await fetchSingleProduct(productId);
+    if (!product) {
+      throw new Error("theres no such product in our store");
+    }
+
+    const cart = await fetchOrCreateCart(user.id);
+    await updateOrCreateCartItem(productId, cart.id, amount);
+    await updateCartTotals(cart);
+    revalidatePath("/", "layout");
+    return { message: "Product added to the cart" };
+  } catch (error) {
+    return { message: getErrorMessage(error) };
+  }
+};

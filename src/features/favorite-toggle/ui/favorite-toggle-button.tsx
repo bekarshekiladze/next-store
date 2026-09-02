@@ -18,10 +18,5 @@ export const FavoriteToggleButton = async ({
 
   const favoriteId = await fetchFavoriteId(productId);
 
-  return (
-    <FavoriteToggleForm
-      favoriteId={favoriteId}
-      productId={productId}
-    ></FavoriteToggleForm>
-  );
+  return <FavoriteToggleForm favoriteId={favoriteId} productId={productId} />;
 };

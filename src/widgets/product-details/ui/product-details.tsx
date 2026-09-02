@@ -6,6 +6,7 @@ import { FavoriteToggleButton } from "@/features/favorite-toggle";
 import { ProductRating } from "@/entities/product/ui/product-rating";
 import { formatCurrency } from "@/shared/utils";
 import { ShareProductButton } from "@/features/share-product/ui";
+import { AddToCart } from "@/features/add-to-cart";
 
 export const ProductDetails = async ({ id }: { id: string }) => {
   const product = await fetchSingleProduct(id);
@@ -51,6 +52,7 @@ export const ProductDetails = async ({ id }: { id: string }) => {
             {dollarsAmount}
           </p>
           <p className="mt-6 text-muted-foreground leading-8">{description}</p>
+          <AddToCart productId={id} />
         </div>
       </div>
     </section>
