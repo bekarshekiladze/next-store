@@ -1,5 +1,5 @@
 import React from "react";
-import { LoadingTable } from "@/entities/product";
+import { LoadingTable } from "@/shared/components/loading-table";
 
 const loading = () => {
   return <LoadingTable />;

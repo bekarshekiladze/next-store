@@ -4,8 +4,8 @@ import { formatCurrency } from "@/shared/utils";
 import { Separator } from "@/shared/ui/separator";
 import { Card, CardTitle } from "@/shared/ui/card";
 import { FormContainer } from "@/shared/components/form-container";
-import { createOrderAction } from "@/entities/order/api/order.api";
 import { SubmitButton } from "@/shared/components/submit-button";
+import { createOrderAction } from "@/features/create-order/api";
 
 export const CartSummary = ({ cart }: { cart: Cart }) => {
   const { cartTotal, shipping, tax, orderTotal } = cart;
