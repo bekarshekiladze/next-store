@@ -2,7 +2,7 @@ import { auth } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
 import React from "react";
 import { CartSummary } from "./cart-summary";
-import { fetchOrCreateCart, updateCartTotals } from "@/entities/cart";
+import { fetchOrCreateCart, updateCartTotals } from "@/entities/cart/api";
 import { SectionTitle } from "@/shared/components/section-title";
 import { CartItems } from "@/widgets/cart/ui";
 

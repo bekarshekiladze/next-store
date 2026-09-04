@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   CartItemImage,
@@ -6,6 +8,8 @@ import {
   CartItemWithProduct,
 } from "@/entities/cart";
 import { Card } from "@/shared/ui/card";
+import { UpdateCartItemAmount } from "@/features/update-cart-item/ui";
+import { RemoveCartItemButton } from "@/features/remove-cart-item/ui";
 
 type CartItemsProps = {
   cartItems: CartItemWithProduct[];
@@ -25,6 +29,10 @@ export const CartItems = ({ cartItems }: CartItemsProps) => {
           >
             <CartItemImage image={image} name={name} />
             <CartItemInfo company={company} name={name} productId={productId} />
+            <div className="space-y-6 md:ml-8">
+              <UpdateCartItemAmount cartItemId={id} quantity={amount} />
+              <RemoveCartItemButton cartItemId={id} />
+            </div>
             <CartItemPrice price={price} />
           </Card>
         );

@@ -2,10 +2,9 @@
 
 import React, { useState } from "react";
 import { addToCartAction } from "../api";
-import { Mode } from "../model/types";
-import { SelectProductAmount } from "./select-product-amount";
 import { FormContainer } from "@/shared/components/form-container";
 import { SubmitButton } from "@/shared/components/submit-button";
+import { Mode, SelectProductAmount } from "@/entities/cart";
 
 export const AddToCartForm = ({ productId }: { productId: string }) => {
   const [amount, setAmount] = useState(1);

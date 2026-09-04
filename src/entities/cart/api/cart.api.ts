@@ -92,6 +92,9 @@ export const updateCartTotals = async (cart: Cart) => {
     include: {
       product: true,
     },
+    orderBy: {
+      createdAt: "asc",
+    },
   });
 
   let numItemsInCart = 0;

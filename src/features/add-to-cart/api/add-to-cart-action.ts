@@ -1,15 +1,15 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import {
   fetchOrCreateCart,
   updateCartTotals,
   updateOrCreateCartItem,
-} from "@/entities/cart";
+} from "@/entities/cart/api";
 import { fetchSingleProduct } from "@/entities/product";
 import { FormAction } from "@/shared/components/form-container/model";
 import { getErrorMessage } from "@/shared/utils";
 import { getAuthUser } from "@/shared/utils/server";
-import { revalidatePath } from "next/cache";
 
 export const addToCartAction: FormAction = async (_prevState, formData) => {
   try {

@@ -1,6 +1,6 @@
 import React from "react";
 import { CART_BADGE_SHAPE_CLASS } from "../config/constants";
-import { fetchNumItemsInCart } from "@/entities/cart";
+import { fetchNumItemsInCart } from "@/entities/cart/api";
 import { cn } from "@/shared/utils";
 
 export const CartCountBadge = async () => {
