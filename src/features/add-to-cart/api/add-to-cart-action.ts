@@ -24,7 +24,6 @@ export const addToCartAction: FormAction = async (_prevState, formData) => {
     }
 
     const amount = Number(formData.get("amount"));
-    console.log(amount);
 
     const product = await fetchSingleProduct(productId);
     if (!product) {

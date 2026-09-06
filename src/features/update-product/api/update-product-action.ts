@@ -17,8 +17,6 @@ export const updateProductAction: FormAction = async (_prevState, formData) => {
     const rawData = Object.fromEntries(formData);
     const validatedFields = validateWithZodSchema(productSchema, rawData);
 
-    console.log({ validatedFields });
-
     if (!validatedFields.success) {
       return {
         message: "Please fix the validation errors",

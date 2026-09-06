@@ -6,6 +6,9 @@ import { getErrorMessage } from "@/shared/utils";
 import { db, getAuthUser } from "@/shared/utils/server";
 
 export const createOrderAction = async () => {
+  let orderId: null | string = null;
+  let cartId: null | string = null;
+
   try {
     const user = await getAuthUser();
     if (!user) {
@@ -16,8 +19,16 @@ export const createOrderAction = async () => {
     if (cart.numItemsInCart === 0) {
       return { message: "Your cart is empty" };
     }
+    cartId = cart.id;
 
-    await db.order.create({
+    await db.order.deleteMany({
+      where: {
+        clerkId: user.id,
+        isPaid: false,
+      },
+    });
+
+    const order = await db.order.create({
       data: {
         clerkId: user.id,
         products: cart.numItemsInCart,
@@ -28,13 +39,9 @@ export const createOrderAction = async () => {
       },
     });
 
-    await db.cart.delete({
-      where: {
-        id: cart.id,
-      },
-    });
+    orderId = order.id;
   } catch (error) {
     return { message: getErrorMessage(error) };
   }
-  redirect("/orders");
+  redirect(`/checkout?orderId=${orderId}&cartId=${cartId}`);
 };
