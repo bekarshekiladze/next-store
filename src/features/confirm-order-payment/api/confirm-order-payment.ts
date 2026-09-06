@@ -24,13 +24,13 @@ export const confirmOrderPayment = async (req: NextRequest) => {
           isPaid: true,
         },
       });
-    }
 
-    await db.cart.delete({
-      where: {
-        id: cartId,
-      },
-    });
+      await db.cart.delete({
+        where: {
+          id: cartId,
+        },
+      });
+    }
   } catch (error) {
     console.log(error);
     return Response.json(null, {

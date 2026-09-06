@@ -26,6 +26,7 @@ export const toggleFavoriteAction = async ({
       await db.favorite.delete({
         where: {
           id: favoriteId,
+          clerkId: user.id,
         },
       });
     } else {

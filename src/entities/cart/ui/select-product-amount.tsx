@@ -25,10 +25,12 @@ export const SelectProductAmount = (
   return (
     <Input
       type="number"
+      min={1}
       fieldProps={{ label: "Amount:" }}
       defaultValue={amount.toString()}
       onChange={(event) => {
-        setAmount(Number(event.target.value));
+        const value = Number(event.target.value);
+        setAmount(Number.isFinite(value) ? Math.max(1, Math.trunc(value)) : 1);
       }}
       disabled={cartItem ? props.isLoading : false}
       className={cartItem ? "w-[100px]" : "w-[150px]"}

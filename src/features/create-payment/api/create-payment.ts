@@ -1,5 +1,6 @@
 import { type NextRequest } from "next/server";
 import Stripe from "stripe";
+import { auth } from "@clerk/nextjs/server";
 import { db } from "@/shared/utils/server";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
@@ -9,6 +10,7 @@ export const createPayment = async (req: NextRequest) => {
   const origin = requestHeaders.get("origin");
 
   const { orderId, cartId } = await req.json();
+  const { userId } = auth();
 
   const order = await db.order.findUnique({
     where: {
@@ -33,6 +35,13 @@ export const createPayment = async (req: NextRequest) => {
     return Response.json(null, {
       status: 404,
       statusText: "Not Found",
+    });
+  }
+
+  if (order.clerkId !== userId || cart.clerkId !== userId) {
+    return Response.json(null, {
+      status: 401,
+      statusText: "Unauthorized",
     });
   }
 

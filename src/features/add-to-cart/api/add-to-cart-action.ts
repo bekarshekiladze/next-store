@@ -23,7 +23,8 @@ export const addToCartAction: FormAction = async (_prevState, formData) => {
       throw new Error("We couldn't get the product id");
     }
 
-    const amount = Number(formData.get("amount"));
+    const rawAmount = Number(formData.get("amount"));
+    const amount = Number.isFinite(rawAmount) ? Math.max(1, Math.trunc(rawAmount)) : 1;
 
     const product = await fetchSingleProduct(productId);
     if (!product) {

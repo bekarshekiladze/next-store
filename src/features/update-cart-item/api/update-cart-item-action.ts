@@ -16,7 +16,9 @@ export const updateCartItem = async (amount: number, cartItemId: string) => {
 
     await db.cartItem.update({
       where: { id: cartItemId, cartId: cart.id },
-      data: { amount },
+      data: {
+        amount: Number.isFinite(amount) ? Math.max(1, Math.trunc(amount)) : 1,
+      },
     });
 
     await updateCartTotals(cart);

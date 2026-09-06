@@ -105,7 +105,7 @@ export const updateCartTotals = async (cart: Cart) => {
     cartTotal += item.amount * item.product.price;
   }
 
-  const tax = cart.taxRate * cartTotal;
+  const tax = Math.round(cart.taxRate * cartTotal);
   const shipping = cartTotal ? cart.shipping : 0;
   const orderTotal = cartTotal + tax + shipping;
 
@@ -130,5 +130,3 @@ export const updateCartTotals = async (cart: Cart) => {
 
   return currentCart;
 };
-
-export const updateOrCreateCart = async () => {};

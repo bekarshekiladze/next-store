@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { reviewSchema } from "@/entities/review/model";
 import { FormAction } from "@/shared/components/form-container/model";
-import { validateWithZodSchema } from "@/shared/utils";
+import { getErrorMessage, validateWithZodSchema } from "@/shared/utils";
 import { db, getAuthUser } from "@/shared/utils/server";
 
 export const createReviewAction: FormAction = async (_prevState, formData) => {
@@ -38,6 +38,7 @@ export const createReviewAction: FormAction = async (_prevState, formData) => {
     revalidatePath(`/products/${validatedFields.data.productId}`);
 
     return { message: "review submitted successfully" };
-  } catch (error) {}
-  return { message: "review submitted successfully" };
+  } catch (error) {
+    return { message: getErrorMessage(error) };
+  }
 };
