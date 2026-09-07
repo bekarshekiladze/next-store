@@ -61,9 +61,7 @@ export const LinksDropdown = () => {
           <DropdownMenuSeparator />
           {/* signout button */}
           <DropdownMenuItem className="flex justify-center">
-            <Button>
-              <SignOutLink />
-            </Button>
+            <SignOutLink />
           </DropdownMenuItem>
         </SignedIn>
         <SignedOut>
