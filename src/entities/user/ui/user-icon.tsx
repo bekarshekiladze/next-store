@@ -1,9 +1,15 @@
-import { currentUser } from "@clerk/nextjs/server";
+"use client";
+
+import { useUser } from "@clerk/nextjs";
 import { LucideUser2 } from "lucide-react";
 import Image from "next/image";
+import { Skeleton } from "@/shared/ui/skeleton";
 
-export const UserIcon = async () => {
-  const user = await currentUser();
+export const UserIcon = () => {
+  const { user, isLoaded } = useUser();
+
+  if (!isLoaded)
+    return <Skeleton className="bg-primary rounded-full w-6 h-6 text-white" />;
 
   const profileImage = user?.imageUrl;
 

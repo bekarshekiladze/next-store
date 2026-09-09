@@ -1,8 +1,15 @@
+"use client";
+
 import { LucideAlignLeft } from "lucide-react";
 import Link from "next/link";
 import React from "react";
-import { SignedIn, SignedOut, SignInButton, SignUpButton } from "@clerk/nextjs";
-import { auth } from "@clerk/nextjs/server";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignUpButton,
+  useUser,
+} from "@clerk/nextjs";
 import { publicLinks, protectedLinks } from "../config/links";
 import {
   DropdownMenu,
@@ -16,8 +23,8 @@ import { UserIcon } from "@/entities/user/ui/user-icon";
 import { SignOutLink } from "@/features/sign-out/sign-out-link";
 
 export const LinksDropdown = () => {
-  const { userId } = auth();
-  const isAdmin = userId === process.env.ADMIN_USER_ID;
+  const { user, isLoaded } = useUser();
+  const isAdminUser = isLoaded && user?.publicMetadata?.role === "admin";
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -45,7 +52,7 @@ export const LinksDropdown = () => {
         <SignedIn>
           {/* protected */}
           {protectedLinks.map((link) => {
-            if (!isAdmin && link.label === "dashboard") {
+            if (!isAdminUser && link.label === "dashboard") {
               return null;
             }
             return (

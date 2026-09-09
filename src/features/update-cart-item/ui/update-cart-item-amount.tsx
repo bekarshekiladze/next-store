@@ -1,10 +1,38 @@
 "use client";
 
-import React, { useState } from "react";
-import { updateCartItem } from "../api";
+import React, { RefObject, useRef, useState } from "react";
+import { useFormStatus } from "react-dom";
+import { updateCartItemAction } from "../api";
 import { Mode } from "@/entities/cart/model";
 import { SelectProductAmount } from "@/entities/cart/ui";
 import { useToast } from "@/shared/ui/use-toast";
+import { FormContainer } from "@/shared/components/form-container";
+
+const AmountField = ({
+  quantity,
+  amountRef,
+}: {
+  quantity: number;
+  amountRef: RefObject<HTMLInputElement>;
+}) => {
+  const { pending } = useFormStatus();
+  const { toast } = useToast();
+
+  return (
+    <SelectProductAmount
+      mode={Mode.CartItem}
+      amount={quantity}
+      isLoading={pending}
+      setAmount={async (value) => {
+        toast({ description: "calculating..." });
+        if (amountRef.current) {
+          amountRef.current.value = String(value);
+          amountRef.current.form?.requestSubmit();
+        }
+      }}
+    />
+  );
+};
 
 export const UpdateCartItemAmount = ({
   cartItemId,
@@ -13,25 +41,19 @@ export const UpdateCartItemAmount = ({
   cartItemId: string;
   quantity: number;
 }) => {
-  const [amount, setAmount] = useState(quantity);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  const handleAmountChange = async (value: number) => {
-    setIsLoading(true);
-    toast({ description: "calculating..." });
-    const result = await updateCartItem(value, cartItemId);
-    setAmount(value);
-    toast({ description: result.message });
-    setIsLoading(false);
-  };
+  const amountRef = useRef<HTMLInputElement>(null);
 
   return (
-    <SelectProductAmount
-      mode={Mode.CartItem}
-      amount={amount}
-      setAmount={handleAmountChange}
-      isLoading={isLoading}
-    />
+    <FormContainer action={updateCartItemAction}>
+      <input type="hidden" name="cartItemId" value={cartItemId} />
+      <input
+        ref={amountRef}
+        type="hidden"
+        name="amount"
+        defaultValue={quantity}
+      />
+
+      <AmountField quantity={quantity} amountRef={amountRef} />
+    </FormContainer>
   );
 };
