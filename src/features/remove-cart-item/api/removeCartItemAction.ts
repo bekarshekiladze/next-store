@@ -29,7 +29,7 @@ export const removeCartItemAction: FormAction = async (
 
     await updateCartTotals(cart);
 
-    revalidatePath("/cart", "layout");
+    revalidatePath("/", "layout");
 
     return { message: "item removed successfully" };
   } catch (error) {
