@@ -1,6 +1,7 @@
 import React from "react";
 import { Mode } from "../model/types";
 import { Input } from "@/shared/components/input";
+import { useDebouncedCallback } from "use-debounce";
 
 type SelectProductAmountProps = {
   mode: Mode.SingleProduct;
@@ -20,6 +21,8 @@ export const SelectProductAmount = (
 ) => {
   const { mode, amount, setAmount } = props;
 
+  const debouncedInputHandler = useDebouncedCallback(setAmount, 500);
+
   const cartItem = mode === Mode.CartItem;
 
   return (
@@ -30,7 +33,9 @@ export const SelectProductAmount = (
       defaultValue={amount.toString()}
       onChange={(event) => {
         const value = Number(event.target.value);
-        setAmount(Number.isFinite(value) ? Math.max(1, Math.trunc(value)) : 1);
+        debouncedInputHandler(
+          Number.isFinite(value) ? Math.max(1, Math.trunc(value)) : 1,
+        );
       }}
       disabled={cartItem ? props.isLoading : false}
       className={cartItem ? "w-[100px]" : "w-[150px]"}
