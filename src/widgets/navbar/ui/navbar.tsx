@@ -5,6 +5,8 @@ import { Logo } from "./logo";
 import { Container } from "@/shared/components/container";
 import { CartButton } from "@/features/cart-navigation";
 import { DarkMode } from "@/features/theme-switcher";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { SignOutProvider } from "@/features/sign-out";
 
 export const Navbar = () => {
   return (
@@ -18,10 +20,14 @@ export const Navbar = () => {
             </Suspense>
           </div>
         </div>
-        <div className="flex items-center self-center gap-4">
+        <div className="flex justify-end gap-4">
           <CartButton />
           <DarkMode />
-          <LinksDropdown />
+          <Suspense fallback={<Skeleton className="w-6 h-6 shrink-0" />}>
+            <SignOutProvider>
+              <LinksDropdown />
+            </SignOutProvider>
+          </Suspense>
         </div>
       </Container>
     </nav>

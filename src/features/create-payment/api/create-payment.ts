@@ -71,7 +71,6 @@ export const createPayment = async (req: NextRequest) => {
 
     return Response.json({ clientSecret: session.client_secret });
   } catch (error) {
-    console.log(error);
     return Response.json(null, {
       status: 500,
       statusText: "Internal Server Error",

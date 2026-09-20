@@ -20,31 +20,38 @@ import {
 } from "@/shared/ui/dropdown-menu";
 import { Button } from "@/shared/components/button";
 import { UserIcon } from "@/entities/user/ui/user-icon";
-import { SignOutLink } from "@/features/sign-out/sign-out-link";
+import { SignOutLink, useSignOut } from "@/features/sign-out";
 
 export const LinksDropdown = () => {
   const { user, isLoaded } = useUser();
+  const { isSigningOut } = useSignOut();
   const isAdminUser = isLoaded && user?.publicMetadata?.role === "admin";
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" className="flex gap-4 p-1 max-w-[100px]">
-          <LucideAlignLeft className="w-6 h-6" />
-          <UserIcon />
+          <LucideAlignLeft className="w-6 h-6 shrink-0" />
+          <UserIcon isSigningOut={isSigningOut} />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        className="flex flex-col gap-2 w-full max-w-40"
+        className="w-full max-w-48"
         align="end"
         sideOffset={10}
         collisionPadding={16}
       >
         {/* public links */}
         {publicLinks.map((link) => (
-          <DropdownMenuItem key={link.href}>
-            <Button asChild variant="link">
-              <Link href={link.href} className="w-full capitalize">
-                {link.label}
+          <DropdownMenuItem key={link.href} className="min-w-0">
+            <Button
+              asChild
+              variant="link"
+              className="justify-start w-full min-w-0"
+            >
+              <Link href={link.href} title={link.label} className="min-w-0">
+                <span className="flex-1 min-w-0 truncate capitalize">
+                  {link.label}
+                </span>
               </Link>
             </Button>
           </DropdownMenuItem>
@@ -56,10 +63,20 @@ export const LinksDropdown = () => {
               return null;
             }
             return (
-              <DropdownMenuItem key={link.href}>
-                <Button asChild variant="link">
-                  <Link href={link.href} className="w-full capitalize">
-                    {link.label}
+              <DropdownMenuItem
+                key={link.href}
+                className="min-w-0"
+                disabled={isSigningOut}
+              >
+                <Button
+                  asChild
+                  variant="link"
+                  className="justify-start w-full min-w-0"
+                >
+                  <Link href={link.href} title={link.label} className="min-w-0">
+                    <span className="flex-1 min-w-0 truncate capitalize">
+                      {link.label}
+                    </span>
                   </Link>
                 </Button>
               </DropdownMenuItem>
@@ -75,14 +92,14 @@ export const LinksDropdown = () => {
           <DropdownMenuSeparator />
           <DropdownMenuItem>
             <SignInButton mode="modal">
-              <Button variant={"ghost"} className="w-full text-left">
+              <Button variant={"ghost"} className="justify-start w-full text-left">
                 Login
               </Button>
             </SignInButton>
           </DropdownMenuItem>
           <DropdownMenuItem>
             <SignUpButton mode="modal">
-              <Button variant={"ghost"} className="w-full text-left">
+              <Button variant={"ghost"} className="justify-start w-full text-left">
                 Register
               </Button>
             </SignUpButton>

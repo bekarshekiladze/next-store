@@ -5,10 +5,10 @@ import { LucideUser2 } from "lucide-react";
 import Image from "next/image";
 import { Skeleton } from "@/shared/ui/skeleton";
 
-export const UserIcon = () => {
+export const UserIcon = ({ isSigningOut = false }) => {
   const { user, isLoaded } = useUser();
 
-  if (!isLoaded)
+  if (!isLoaded || isSigningOut)
     return <Skeleton className="bg-primary rounded-full w-6 h-6 text-white" />;
 
   const profileImage = user?.imageUrl;

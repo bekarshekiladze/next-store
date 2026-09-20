@@ -1,8 +1,12 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
+import {
+  ADMIN_ROUTE_PATTERNS,
+  PUBLIC_ROUTE_PATTERNS,
+} from "@/shared/config/route-patterns";
 
-const isPublicRoute = createRouteMatcher(["/", "/products(.*)", "/about"]);
-const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
+const isPublicRoute = createRouteMatcher(PUBLIC_ROUTE_PATTERNS);
+const isAdminRoute = createRouteMatcher(ADMIN_ROUTE_PATTERNS);
 
 export default clerkMiddleware((auth, req) => {
   const { sessionClaims } = auth();

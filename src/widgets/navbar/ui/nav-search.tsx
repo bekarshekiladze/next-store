@@ -30,7 +30,7 @@ export const NavSearch = () => {
     <Input
       type="search"
       placeholder="search product..."
-      className="dark:bg-muted max-w-xs"
+      className="dark:bg-muted"
       value={search}
       onChange={(e) => {
         setSearch(e.target.value);
