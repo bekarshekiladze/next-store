@@ -30,6 +30,9 @@ export const fetchOrCreateCart = async (
         include: {
           product: true,
         },
+        orderBy: {
+          createdAt: "asc",
+        },
       },
     },
   });
@@ -123,6 +126,9 @@ export const updateCartTotals = async (cart: Cart) => {
       cartItems: {
         include: {
           product: true,
+        },
+        orderBy: {
+          createdAt: "asc",
         },
       },
     },
