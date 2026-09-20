@@ -16,6 +16,15 @@ export const ProductReviews = async ({ productId }: { productId: string }) => {
   const reviewDoesNotExist =
     userId && !(await findExistingReview(userId, productId));
 
+  if (reviews.length === 0) {
+    return (
+      <div className="mt-16">
+        <SectionTitle text="no reviews yet" />
+        <SubmitReview productId={productId} className="mt-8" />
+      </div>
+    );
+  }
+
   return (
     <div className="mt-16">
       <SectionTitle text="product reviews" />
