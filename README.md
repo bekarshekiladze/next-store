@@ -1,6 +1,6 @@
-# NextJS Store - Study Case Project
+# Next.js Store - Learning Project
 
-![Status](https://img.shields.io/badge/Status-Production%20Ready-green?)
+![Status](https://img.shields.io/badge/Status-Learning%20Project-blue)
 ![Next.js](https://img.shields.io/badge/Next.js-%230070F3?logo=nextdotjs&logoColor=white&logoSize=auto)
 ![React](https://img.shields.io/badge/React-%2361DAFB?logo=react&logoColor=black)
 ![Feature-Sliced Design](https://img.shields.io/badge/Feature--Sliced%20Design-%2329A2E0?)
@@ -8,27 +8,37 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-%2306B6D4?logo=tailwindcss&logoColor=white)
 ![Prisma](https://img.shields.io/badge/Prisma-%232D3748?logo=prisma&logoColor=white)
 
-Next Store is E-commerce website, build for study case Next.js, React, Feature Sliced Design of building apps, Tailwind CSS, Shadcn UI library, Authorization with Clerk, supabase with prisma, etc.
+Next Store is an e-commerce website built as a learning project. It covers Next.js (App Router), React, Feature-Sliced Design, Tailwind CSS, shadcn/ui, Clerk authentication, Supabase with Prisma, and Stripe payments. Because the code follows Feature-Sliced Design, new features can be added without tangling existing ones.
+
+The app started as the store project from John Smilga's Next.js course. Restructuring it into Feature-Sliced Design is my own work.
 
 ---
 
 ## Features
 
-- **E-Commerce Website** - Mini model of e-commerce website, where you can further add more features. And its possible, because it using Feature Sliced Design
-- **Authentication** - Secure user login and registration powered by Clerk service
-- **Database** - Supabese, for storing products, image assets and all product related data (carts, favorites, relations)
-- **UI Solution** - Responsive UI built with TypeScript, React and Shadcn components
-- **Deployment** - Easily deploy on Vercel with Supabase integration
-- **Stripe** - Integrated Stripe for payments
+- **Product catalog** - Browse products in grid or list view, search the store, and see featured products on the home page
+- **Product pages** - Product details, customer reviews with star ratings, and share buttons
+- **Favorites** - Save products to a personal favorites list
+- **Cart** - Add products, change amounts, and remove items
+- **Checkout** - Pay with Stripe and see past orders on the Orders page
+- **Reviews** - Rate and review products, and manage your reviews in one place
+- **Admin dashboard** - Create, edit and delete products (with image upload) and view all sales
+- **Accounts** - Sign up and sign in with Clerk
+- **Dark mode** - Switch between light and dark themes
 
 ---
 
 ## Tech Stack
 
-- Language: TypeScript.
-- Framework: Next JS.
-- Database: Supabase with Prisma.
-- Auth: Clerk.
+- Language: TypeScript
+- Framework: Next.js 14 (App Router), React 18
+- Architecture: Feature-Sliced Design
+- UI: Tailwind CSS, shadcn/ui
+- Database: PostgreSQL on Supabase, with Prisma
+- Image storage: Supabase Storage
+- Auth: Clerk
+- Payments: Stripe
+- Validation: Zod
 - Hosting: Vercel
 
 ---
@@ -37,14 +47,19 @@ Next Store is E-commerce website, build for study case Next.js, React, Feature S
 
 ### Prerequisites
 
-- Node.js 16+
+- Node.js 18.17+
 - Supabase project (for Database and Storage)
 - Clerk project (for Authentication)
-- Stripe account (for keeping payment model (currently free))
+- Stripe account (test-mode keys are enough)
 
-### Installations
+### Installation
 
 **Clone the repository**
+
+```bash
+git clone https://github.com/bekarshekiladze/next-store.git
+cd next-store
+```
 
 **Install Dependencies**
 
@@ -55,7 +70,7 @@ npm install
 **Environment setup**
 
 ```bash
-cp  .env.example .env
+cp .env.example .env
 ```
 
 **Update .env with your configuration:**
@@ -64,7 +79,20 @@ cp  .env.example .env
 - Image Storage (Supabase) - `SUPABASE_URL, SUPABASE_KEY`
 - Payments (Stripe) - `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY, STRIPE_SECRET_KEY`
 - Auth (Clerk) - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY`
-- Site URL - `NEXT_PUBLIC_WEBSITE_URL`
+- Site URL, used in share links - `NEXT_PUBLIC_WEBSITE_URL` (e.g. `http://localhost:3000`)
+
+**Database setup**
+
+Create the tables from `prisma/schema.prisma`, then fill them with sample products:
+
+```bash
+npx prisma db push
+node prisma/seed.js
+```
+
+**Image storage setup**
+
+In Supabase Storage, create a public bucket named `main-bucket`. Product images uploaded from the admin dashboard are stored there. If `SUPABASE_KEY` is your anon key, also add a storage policy that allows uploads and deletes in that bucket.
 
 **Development**
 
@@ -72,85 +100,69 @@ cp  .env.example .env
 npm run dev
 ```
 
-**Production BUILD**
+**Production build**
 
 ```bash
 npm run build
 npm start
 ```
 
-Visit:
+Either way, the app runs at http://localhost:3000.
 
-```bash
-http://localhost:3000
-```
+### Admin access
+
+The admin dashboard (`/admin`) is only open to users with the `admin` role. After signing up in the app, go to the Clerk dashboard and:
+
+1. On the **Users** page, open your user and set its public metadata to `{"role": "admin"}`.
+2. On the **Sessions** page, customize the session token so it includes that metadata:
+
+   ```json
+   {
+     "metadata": "{{user.public_metadata}}"
+   }
+   ```
+
+Then sign out and back in so your session picks up the role.
 
 ## Repository Structure
 
-```bash
-|-- README.md
-|-- app/
-|   |-- about/
-|   |-- admin/
-|   |-- api/
-|   |-- cart/
-|   |-- checkout/
-|   |-- favicon.ico
-|   |-- favorites/
-|   |-- layout.tsx
-|   |-- orders/
-|   |-- page.tsx
-|   |-- products/
-|   `-- reviews/
-|-- components.json
-|-- middleware.ts
-|-- next-env.d.ts
-|-- next.config.mjs
-|-- package-lock.json
-|-- package.json
-|-- pages/
-|   `-- README.md
-|-- postcss.config.mjs
-|-- prisma/
-|   |-- products.json
-|   |-- schema.prisma
-|   `-- seed.js
-|-- public/
-|   |-- next.svg
-|   `-- vercel.svg
-|-- src/
-|   |-- app/
-|   |-- entities/
-|   |-- features/
-|   |-- pages/
-|   |-- shared/
-|   `-- widgets/
-|-- tailwind.config.ts
-|-- tsconfig.json
-|-- tsconfig.tsbuildinfo
-`-- types/
-`-- globals.d.ts
+Next.js routes live in `app/` and stay thin; the application code lives in `src/`, organized into Feature-Sliced Design layers.
 
+```bash
+next-store/
+├── app/            # Routes: thin files re-exporting src/pages, plus api/ (Stripe)
+├── pages/          # Placeholder so Next.js ignores src/pages (FSD layer)
+├── prisma/         # DB schema, seed script and seed data
+├── public/         # Static assets
+├── src/            # Feature-Sliced Design layers, top to bottom
+│   ├── app/        # Providers and global styles
+│   ├── pages/      # One slice per route
+│   ├── widgets/    # Composed UI sections (navbar, product-details)
+│   ├── features/   # One user action per slice (add-to-cart, favorite-toggle, ...)
+│   ├── entities/   # Domain models (product, cart, order, review, ...)
+│   └── shared/     # UI kit, utils, Prisma/Clerk/Supabase helpers
+├── types/          # Global type declarations
+├── middleware.ts   # Clerk auth; /admin restricted to admin role
+└── package.json
 ```
 
 ## Contributing
 
 I welcome contributions from developers who want to improve Next Store!
 
-Please note several reasons I would appreciate contributions:
+Here are a few reasons I'd appreciate contributions:
 
-1. As this is study case project and I focused several tools / concepts there,
-there can be to improve as existing subject of my focus, also new tools / concepts to master.
-2. As the goal is to master things, I would appreciate every Pull Request to have explanatory character. 
-3. So this way the app may become the study subject for other interested people, who aims the same stack.
-4. I would gladly accept contributions as from experienced person, as well from anyone like me who seeks getting better and do beautiful work.
+1. This is a learning project focused on a few specific tools and concepts. There's room to improve how they're used here, and to add new tools and concepts worth mastering.
+2. Since the goal is to master things, I'd appreciate every pull request explaining *why* a change is made, not only *what* it changes.
+3. That way, the app can become a study resource for other people learning the same stack.
+4. I'd gladly accept contributions from experienced developers, and from anyone like me who wants to get better and do beautiful work.
 
-Please follow these steps, with above in mind, to contribute effectively:
+Please follow these steps, with the above in mind, to contribute effectively:
 
 1. **Fork the Repository**.
 2. **Create a Feature Branch**.
-3. **Set Up the Environment:** Follow setup instructions in the README.
-4. **Follow Code Style:**.
+3. **Set Up the Environment:** Follow the [Quick Start](#quick-start) above.
+4. **Follow Code Style:** Run `npm run lint` before opening a PR, and put new code in the matching FSD layer (see [Repository Structure](#repository-structure)).
 5. **Use Clear Commit Messages:**
    - `feat:` – new feature
    - `fix:` – bug fix
