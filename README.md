@@ -84,4 +84,81 @@ Visit:
 ```bash
 http://localhost:3000
 ```
+
 ## Repository Structure
+
+```bash
+|-- README.md
+|-- app/
+|   |-- about/
+|   |-- admin/
+|   |-- api/
+|   |-- cart/
+|   |-- checkout/
+|   |-- favicon.ico
+|   |-- favorites/
+|   |-- layout.tsx
+|   |-- orders/
+|   |-- page.tsx
+|   |-- products/
+|   `-- reviews/
+|-- components.json
+|-- middleware.ts
+|-- next-env.d.ts
+|-- next.config.mjs
+|-- package-lock.json
+|-- package.json
+|-- pages/
+|   `-- README.md
+|-- postcss.config.mjs
+|-- prisma/
+|   |-- products.json
+|   |-- schema.prisma
+|   `-- seed.js
+|-- public/
+|   |-- next.svg
+|   `-- vercel.svg
+|-- src/
+|   |-- app/
+|   |-- entities/
+|   |-- features/
+|   |-- pages/
+|   |-- shared/
+|   `-- widgets/
+|-- tailwind.config.ts
+|-- tsconfig.json
+|-- tsconfig.tsbuildinfo
+`-- types/
+`-- globals.d.ts
+
+```
+
+## Contributing
+
+I welcome contributions from developers who want to improve Next Store!
+
+Please note several reasons I would appreciate contributions:
+
+1. As this is study case project and I focused several tools / concepts there,
+there can be to improve as existing subject of my focus, also new tools / concepts to master.
+2. As the goal is to master things, I would appreciate every Pull Request to have explanatory character. 
+3. So this way the app may become the study subject for other interested people, who aims the same stack.
+4. I would gladly accept contributions as from experienced person, as well from anyone like me who seeks getting better and do beautiful work.
+
+Please follow these steps, with above in mind, to contribute effectively:
+
+1. **Fork the Repository**.
+2. **Create a Feature Branch**.
+3. **Set Up the Environment:** Follow setup instructions in the README.
+4. **Follow Code Style:**.
+5. **Use Clear Commit Messages:**
+   - `feat:` – new feature
+   - `fix:` – bug fix
+   - `docs:` – documentation update
+   - `refactor:` – code restructuring
+6. **Submit a Pull Request (PR):**
+   Include:
+   - Description of changes
+   - Issue references (e.g., Closes #12)
+   - Screenshots or examples if applicable
+7. **Participate in Code Review**.
