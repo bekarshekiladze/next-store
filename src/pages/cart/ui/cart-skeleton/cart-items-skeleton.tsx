@@ -1,14 +1,15 @@
+import React from "react";
 import { Card } from "@/shared/ui/card";
 import { Skeleton } from "@/shared/ui/skeleton";
-import React from "react";
 
 const CART_ITEM_NUM = 2;
 
-export const CartItemsSkeleton = () => {
-  const cartItemsArrMock = Array.from(
-    { length: CART_ITEM_NUM },
-    (_, i) => i + 1,
-  );
+export const CartItemsSkeleton = ({
+  count = CART_ITEM_NUM,
+}: {
+  count?: number;
+}) => {
+  const cartItemsArrMock = Array.from({ length: count }, (_, i) => i + 1);
 
   return (
     <div className="space-y-8">

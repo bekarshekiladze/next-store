@@ -17,6 +17,16 @@ export const fetchNumItemsInCart = async () => {
   return cart?.numItemsInCart || 0;
 };
 
+export const fetchCartItemsCount = async (userId: string) => {
+  return db.cartItem.count({
+    where: {
+      cart: {
+        clerkId: userId,
+      },
+    },
+  });
+};
+
 export const fetchOrCreateCart = async (
   userId: string,
   errorOnFailure = false,

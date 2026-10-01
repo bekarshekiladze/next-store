@@ -8,6 +8,13 @@ import {
 const isPublicRoute = createRouteMatcher(PUBLIC_ROUTE_PATTERNS);
 const isAdminRoute = createRouteMatcher(ADMIN_ROUTE_PATTERNS);
 
+// Clerk rejects session tokens issued more than 5s in the future. If the dev
+// machine's clock lags behind Clerk's, every fresh token fails that check and
+// the session refresh loops, so tolerate clock drift in development.
+const clerkOptions = {
+  clockSkewInMs: process.env.NODE_ENV === "development" ? 60_000 : undefined,
+};
+
 export default clerkMiddleware((auth, req) => {
   const { sessionClaims } = auth();
   const isAdminUser = sessionClaims?.metadata?.role === "admin";
@@ -19,7 +26,7 @@ export default clerkMiddleware((auth, req) => {
   if (!isPublicRoute(req)) {
     auth().protect();
   }
-});
+}, clerkOptions);
 
 export const config = {
   matcher: [
