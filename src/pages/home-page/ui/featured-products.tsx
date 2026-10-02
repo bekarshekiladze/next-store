@@ -1,24 +1,18 @@
 import React, { Suspense } from "react";
-import { fetchFeaturedProducts } from "@/entities/product";
-import { EmptyList } from "@/shared/components/empty-list";
+import { FeaturedProductsGrid } from "./featured-products-grid";
 import { SectionTitle } from "@/shared/components/section-title";
-import { ProductsGrid, ProductsGridSkeleton } from "@/widgets/products";
+import { ProductsGridSkeleton } from "@/widgets/products";
+import { fetchFeaturedCount } from "@/entities/product";
 
 export const FeaturedProducts = async () => {
+  const featuredCount = await fetchFeaturedCount();
+
   return (
     <section className="pt-24">
       <SectionTitle text="featured products" />
-      <Suspense fallback={<ProductsGridSkeleton count={3} />}>
+      <Suspense fallback={<ProductsGridSkeleton count={featuredCount} />}>
         <FeaturedProductsGrid />
       </Suspense>
     </section>
   );
-};
-
-export const FeaturedProductsGrid = async () => {
-  const products = await fetchFeaturedProducts();
-  if (products.length === 0) {
-    return <EmptyList />;
-  }
-  return <ProductsGrid products={products} />;
 };

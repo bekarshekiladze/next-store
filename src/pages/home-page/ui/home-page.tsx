@@ -1,13 +1,15 @@
 import React, { Suspense } from "react";
 import { Hero } from "./hero";
 import { FeaturedProducts } from "./featured-products";
-import { ProductsGridSkeleton } from "@/widgets/products";
+import { LoadingSpinner } from "@/shared/components/loading-spinner";
 
 export const HomePage = () => {
   return (
     <>
       <Hero />
-      <FeaturedProducts />
+      <Suspense fallback={<LoadingSpinner />}>
+        <FeaturedProducts />
+      </Suspense>
     </>
   );
 };
